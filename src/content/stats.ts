@@ -6,4 +6,5 @@ export const stats = {
   dataset: { downloads: 670, likes: 5 },
   huggingFace: { likes: 12, repos: 5 },
   github: { publicRepos: 19, commits90d: 376 },
+  diskroot: { stars: 18 },
 }

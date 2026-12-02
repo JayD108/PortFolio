@@ -105,7 +105,7 @@ export const cases: CaseFile[] = [
     category: 'dev',
     title: 'DiskRoot',
     domain: 'Windows desktop app · Rust',
-    summary: 'A free, open-source disk analyzer for Windows that tells you what is filling your drive and whether it is safe to delete.',
+    summary: `A free, open-source disk analyzer for Windows that tells you what is filling your drive and whether it is safe to delete. ★ ${stats.diskroot.stars} stars on GitHub.`,
     problemLine: 'Most disk tools stop at "this folder is 13.9 GB" and leave you guessing.',
     resultLine: 'Scans 1.5 TB of files in about 1 second with admin, and labels each folder safe to clear, check first or hands off.',
     problemLabel: 'What it is',
@@ -115,7 +115,7 @@ export const cases: CaseFile[] = [
       'On my 2 TB laptop drive (1.7 million files) it scans everything in 1.07 s with admin and 4.29 s without, faster than WizTree, WinDirStat and eDirStat in every test I ran. It found 10 GB of C:\\Windows counted twice through hardlinks, explained 21 of 22.8 GB of "unknown" files, and listed 78 GB of caches and temp files to clear, each with how to do it safely.',
     limit:
       'Windows only. Releases are not code-signed yet, so SmartScreen warns on first run. The benchmark is from one machine, and the script is in the repo so anyone can rerun it.',
-    status: 'Released, v0.7',
+    status: `Released, v0.7 · ★ ${stats.diskroot.stars} GitHub stars`,
     stack: ['Rust', 'egui / eframe', 'NTFS MFT reading', 'BLAKE3', 'NSIS installer', 'GitHub Actions'],
     links: [
       { label: 'Download', href: `${github}/DiskRoot/releases/latest` },
@@ -155,6 +155,7 @@ export const cases: CaseFile[] = [
         type: 'facts',
         title: 'Trust',
         facts: [
+          { label: 'GitHub stars', value: String(stats.diskroot.stars) },
           { label: 'Network', value: 'None: no telemetry, no accounts' },
           { label: 'Scanning', value: 'Read-only' },
           { label: 'Admin', value: 'Only a short-lived helper, for fast scan' },

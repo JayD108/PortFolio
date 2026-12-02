@@ -1,4 +1,4 @@
-// Fetches live numbers from Hugging Face and GitHub and rewrites src/content/stats.ts when they change.
+// Fetches live numbers from Hugging Face and GitHub (including DiskRoot's stars) and rewrites src/content/stats.ts when they change.
 // Run with: npm run stats   (the weekly GitHub Action runs it too)
 // If one source can't be reached, its old numbers are kept, so a hiccup never blanks the site.
 import { writeFileSync } from 'node:fs'
@@ -49,8 +49,13 @@ const github = await tryOr('GitHub numbers', old.github, async () => {
   return { publicRepos: user.public_repos, commits90d: commits.total_count }
 })
 
-const next = { dataset, huggingFace, github }
-const same = JSON.stringify(next) === JSON.stringify({ dataset: old.dataset, huggingFace: old.huggingFace, github: old.github })
+const diskroot = await tryOr('DiskRoot stars', old.diskroot, async () => {
+  const repo = await json(`https://api.github.com/repos/${GITHUB_USER}/DiskRoot`, githubHeaders)
+  return { stars: repo.stargazers_count }
+})
+
+const next = { dataset, huggingFace, github, diskroot }
+const same = JSON.stringify(next) === JSON.stringify({ dataset: old.dataset, huggingFace: old.huggingFace, github: old.github, diskroot: old.diskroot })
 if (same) {
   console.log('No change.')
 } else {
@@ -65,6 +70,7 @@ export const stats = {
   dataset: { downloads: ${dataset.downloads}, likes: ${dataset.likes} },
   huggingFace: { likes: ${huggingFace.likes}, repos: ${huggingFace.repos} },
   github: { publicRepos: ${github.publicRepos}, commits90d: ${github.commits90d} },
+  diskroot: { stars: ${diskroot.stars} },
 }
 `,
   )
