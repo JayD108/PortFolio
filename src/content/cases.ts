@@ -90,7 +90,7 @@ export const caseFilesCopy = {
 export const featuredProjects = ['apala-v2', 'varuna']
 
 // The order cards appear in. Projects not listed here go at the end.
-export const projectOrder = ['mini-upi', 'apala-v2', 'mona', 'varuna', 'gatekeeper', 'apala-dashboard', 'chb-mit-dataset', 'apala-v1', 'manas', 'gods-eye', 'triangle', 'java-projects']
+export const projectOrder = ['diskroot', 'mini-upi', 'apala-v2', 'mona', 'varuna', 'gatekeeper', 'apala-dashboard', 'chb-mit-dataset', 'apala-v1', 'manas', 'gods-eye', 'triangle', 'java-projects']
 
 const github = 'https://github.com/JayD108'
 const hf = 'https://huggingface.co/JayF14'
@@ -100,6 +100,70 @@ const statsMonth = new Date(`${stats.updated}T00:00:00Z`).toLocaleString('en-US'
 const statsLine = `${stats.dataset.downloads.toLocaleString('en-US')} downloads and ${stats.dataset.likes} likes as of ${statsMonth}`
 
 export const cases: CaseFile[] = [
+  {
+    id: 'diskroot',
+    category: 'dev',
+    title: 'DiskRoot',
+    domain: 'Windows desktop app · Rust',
+    summary: 'A free, open-source disk analyzer for Windows that tells you what is filling your drive and whether it is safe to delete.',
+    problemLine: 'Most disk tools stop at "this folder is 13.9 GB" and leave you guessing.',
+    resultLine: 'Scans 1.5 TB of files in about 1 second with admin, and labels each folder safe to clear, check first or hands off.',
+    problemLabel: 'What it is',
+    problem:
+      'A disk space analyzer for Windows 10 and 11, released as a 4 MB installer and portable zip. It shows where every gigabyte went, what each folder actually is (a code project, an AI model, a game, a cache, part of Windows), whether it is safe to delete, and how the SSD itself is holding up.',
+    result:
+      'On my 2 TB laptop drive (1.7 million files) it scans everything in 1.07 s with admin and 4.29 s without, faster than WizTree, WinDirStat and eDirStat in every test I ran. It found 10 GB of C:\\Windows counted twice through hardlinks, explained 21 of 22.8 GB of "unknown" files, and listed 78 GB of caches and temp files to clear, each with how to do it safely.',
+    limit:
+      'Windows only. Releases are not code-signed yet, so SmartScreen warns on first run. The benchmark is from one machine, and the script is in the repo so anyone can rerun it.',
+    status: 'Released, v0.7',
+    stack: ['Rust', 'egui / eframe', 'NTFS MFT reading', 'BLAKE3', 'NSIS installer', 'GitHub Actions'],
+    links: [
+      { label: 'Download', href: `${github}/DiskRoot/releases/latest` },
+      { label: 'Code', href: `${github}/DiskRoot` },
+    ],
+    evidence: [
+      {
+        type: 'image',
+        src: 'case-files/diskroot-home.webp',
+        alt: 'DiskRoot Home screen for C:\\Windows: a ring chart of used and free space, and four cards answering where the space is going, what is safe to delete, when the drive fills up, and whether the drive is healthy.',
+        width: 1400,
+        height: 875,
+        caption: 'Home: the drive at a glance in four answers. This scan of C:\\Windows took 1.59 s without admin.',
+      },
+      {
+        type: 'table',
+        title: 'Whole-drive scan time (lower is better)',
+        headers: ['Mode', 'DiskRoot', 'eDirStat 2.0', 'WizTree 4.33'],
+        rows: [
+          ['With admin', '1.07 s', '2.41 s', '4.42 s'],
+          ['Without admin', '4.29 s', '5.28 s', '20.83 s'],
+        ],
+      },
+      {
+        type: 'list',
+        title: 'What it does',
+        items: [
+          { term: 'Knows what things are', detail: 'Sorts every file into a category and recognises code projects, AI models, datasets and which app or game a folder belongs to' },
+          { term: 'Safe space back', detail: 'Lists caches, old builds, duplicates and more; deletes go to the Recycle Bin after you confirm, and Windows folders are locked' },
+          { term: 'Drive health', detail: 'SSD life used, temperature, errors, and which programs write to the drive, even while idle' },
+          { term: 'Duplicates', detail: 'Identical files found by BLAKE3 hash and compared side by side before anything is deleted' },
+          { term: 'Keeps watch', detail: 'Scheduled scans, what changed since last time, and an estimate of when the drive fills up' },
+          { term: 'Command line', detail: 'A droot CLI with --json output for scripts' },
+        ],
+      },
+      {
+        type: 'facts',
+        title: 'Trust',
+        facts: [
+          { label: 'Network', value: 'None: no telemetry, no accounts' },
+          { label: 'Scanning', value: 'Read-only' },
+          { label: 'Admin', value: 'Only a short-lived helper, for fast scan' },
+          { label: 'Tests', value: '164, plus 2 million fuzz rounds per parser' },
+          { label: 'License', value: 'MIT / Apache-2.0' },
+        ],
+      },
+    ],
+  },
   {
     id: 'mini-upi',
     category: 'fintech',

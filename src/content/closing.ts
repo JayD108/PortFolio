@@ -41,6 +41,26 @@ export type Achievement = {
 // Hackathons and competitions, newest first. They are not certifications, so they live here.
 export const achievements: Achievement[] = [
   {
+    id: 'gradient-data-analytics-2026',
+    event: 'Data Analytics Hackathon',
+    organiser: 'Gradient Learnings, on Unstop',
+    date: 'Nov 2026',
+    result: 'Participant',
+    line: '',
+    certificate: { image: 'certificates/data-analytics-hackathon-gradient.jpg', size: [1600, 1132] },
+    links: [],
+  },
+  {
+    id: 'ibm-z-datathon-2026',
+    event: 'IBM Z Datathon 2026',
+    organiser: 'Shooting Stars Foundation, powered by IBM',
+    date: 'Oct 2026',
+    result: 'Participant',
+    line: 'A global one-day datathon, held on 17 October 2026.',
+    certificate: { image: 'certificates/ibm-z-datathon-2026.jpg', size: [1600, 1135] },
+    links: [],
+  },
+  {
     id: 'amazon-ml-2026',
     event: 'Amazon ML Challenge 2026',
     organiser: 'Amazon, on Unstop',
