@@ -87,7 +87,7 @@ export const caseFilesCopy = {
 }
 
 // Shown open at the top of Projects. Everything else sits in the "More projects" folder below.
-export const featuredProjects = ['apala-v2', 'varuna']
+export const featuredProjects = ['apala-v2', 'diskroot']
 
 // The order cards appear in. Projects not listed here go at the end.
 export const projectOrder = ['diskroot', 'mini-upi', 'apala-v2', 'mona', 'varuna', 'gatekeeper', 'apala-dashboard', 'chb-mit-dataset', 'apala-v1', 'manas', 'gods-eye', 'triangle', 'java-projects']
